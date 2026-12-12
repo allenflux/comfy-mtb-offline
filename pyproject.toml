@@ -1,0 +1,15 @@
+[project]
+name = "comfy-mtb-offline"
+description = "Offline-ready, memory-guarded repackaging of comfy_mtb with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "0.5.5"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfy-mtb-offline"
+Upstream = "https://github.com/melMass/comfy_mtb"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "comfy_mtb (Offline)"
+Icon = ""
