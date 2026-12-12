@@ -1,7 +1,7 @@
 [project]
 name = "comfy-mtb-offline"
 description = "Offline-ready, memory-guarded repackaging of comfy_mtb with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "0.5.5"
+version = "0.5.6"
 license = { file = "LICENSE" }
 dependencies = []
 

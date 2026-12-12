@@ -45,7 +45,7 @@ except ModuleNotFoundError:
 
 
 from .endpoint import endlog
-from .install import get_node_dependencies
+from ._dependency_info import get_node_dependencies
 from .log import blue_text, cyan_text, get_label, get_summary, log
 from .utils import comfy_dir, here
 
