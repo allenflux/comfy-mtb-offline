@@ -1,4 +1,4 @@
-# comfy\_mtb · 接线图册
+# Comfy MTB · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)　·　[下一页](ports-05.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Styles Loader (mtb)`　·　菜单 `mtb/conditioning`
 
-```mermaid
-flowchart LR
-    N["Styles Loader (mtb)"]
-    A["style_name · COMBO"] -->|必填| N
-    N -->|输出| Z["positive · STRING<br/>negative · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Styles Loader (mtb) · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `Any To String (mtb)`　·　菜单 `mtb/converters`
 
-```mermaid
-flowchart LR
-    N["Any To String (mtb)"]
-    A["input · *"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Any To String (mtb) · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -64,15 +48,7 @@ flowchart LR
 
 工作流标识 `Bbox (mtb)`　·　菜单 `mtb/crop`
 
-```mermaid
-flowchart LR
-    N["Bbox (mtb)"]
-    A["x · INT<br/>y · INT<br/>width · INT<br/>height · INT"] -->|必填| N
-    N -->|输出| Z["BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Bbox (mtb) · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -88,17 +64,7 @@ flowchart LR
 
 工作流标识 `BBox Force Dimensions (mtb)`　·　菜单 `mtb/crop`
 
-```mermaid
-flowchart LR
-    N["BBox Force Dimensions (mtb)"]
-    A["bbox · BBOX<br/>width · INT<br/>height · INT<br/>constrain_to_image · BOOLEAN"] -->|必填| N
-    B["image · IMAGE"] -->|可选| N
-    N -->|输出| Z["BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![BBox Force Dimensions (mtb) · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -115,17 +81,7 @@ flowchart LR
 
 工作流标识 `Bbox From Mask (mtb)`　·　菜单 `mtb/crop`
 
-```mermaid
-flowchart LR
-    N["Bbox From Mask (mtb)"]
-    A["mask · MASK<br/>invert · BOOLEAN"] -->|必填| N
-    B["image · IMAGE"] -->|可选| N
-    N -->|输出| Z["bbox · BBOX<br/>image (optional) · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Bbox From Mask (mtb) · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,17 +97,7 @@ flowchart LR
 
 工作流标识 `Crop (mtb)`　·　菜单 `mtb/crop`
 
-```mermaid
-flowchart LR
-    N["Crop (mtb)"]
-    A["image · IMAGE"] -->|必填| N
-    B["mask · MASK<br/>x · INT<br/>y · INT<br/>width · INT<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK<br/>BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Crop (mtb) · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -172,15 +118,7 @@ flowchart LR
 
 工作流标识 `Split Bbox (mtb)`　·　菜单 `mtb/crop`
 
-```mermaid
-flowchart LR
-    N["Split Bbox (mtb)"]
-    A["bbox · BBOX"] -->|必填| N
-    N -->|输出| Z["x · INT<br/>y · INT<br/>width · INT<br/>height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Split Bbox (mtb) · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -196,15 +134,7 @@ flowchart LR
 
 工作流标识 `Uncrop (mtb)`　·　菜单 `mtb/crop`
 
-```mermaid
-flowchart LR
-    N["Uncrop (mtb)"]
-    A["image · IMAGE<br/>crop_image · IMAGE<br/>bbox · BBOX<br/>border_blending · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Uncrop (mtb) · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -220,15 +150,7 @@ flowchart LR
 
 工作流标识 `Upscale Bbox By (mtb)`　·　菜单 `mtb/crop`
 
-```mermaid
-flowchart LR
-    N["Upscale Bbox By (mtb)"]
-    A["bbox · BBOX<br/>scale · FLOAT"] -->|必填| N
-    N -->|输出| Z["BBOX"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Upscale Bbox By (mtb) · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -242,15 +164,7 @@ flowchart LR
 
 工作流标识 `Curve (mtb)`　·　菜单 `mtb/curve`
 
-```mermaid
-flowchart LR
-    N["Curve (mtb)"]
-    A["curve · FLOAT_CURVE"] -->|必填| N
-    N -->|输出| Z["FLOAT_CURVE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Curve (mtb) · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

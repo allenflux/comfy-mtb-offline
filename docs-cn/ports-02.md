@@ -1,4 +1,4 @@
-# comfy\_mtb · 接线图册
+# Comfy MTB · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Get Batch From History (mtb)`　·　菜单 `mtb/animation`
 
-```mermaid
-flowchart LR
-    N["Get Batch From History (mtb)"]
-    A["enable · BOOLEAN<br/>count · INT<br/>offset · INT<br/>internal_count · INT"] -->|必填| N
-    B["passthrough_image · IMAGE"] -->|可选| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Get Batch From History (mtb) · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,15 +38,7 @@ flowchart LR
 
 工作流标识 `Batch Float (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Float (mtb)"]
-    A["mode · COMBO<br/>count · INT<br/>min · FLOAT<br/>max · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["FLOATS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Float (mtb) · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -73,15 +55,7 @@ flowchart LR
 
 工作流标识 `Batch Float Assemble (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Float Assemble (mtb)"]
-    A["reverse · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["FLOATS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Float Assemble (mtb) · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -94,15 +68,7 @@ flowchart LR
 
 工作流标识 `Batch Float Fill (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Float Fill (mtb)"]
-    A["floats · FLOATS<br/>direction · COMBO<br/>value · FLOAT<br/>count · INT"] -->|必填| N
-    N -->|输出| Z["FLOATS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Float Fill (mtb) · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -118,15 +84,7 @@ flowchart LR
 
 工作流标识 `Batch Float Fit (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Float Fit (mtb)"]
-    A["values · FLOATS<br/>clamp · BOOLEAN<br/>auto_compute_source · BOOLEAN<br/>source_min · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["FLOATS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Float Fit (mtb) · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -146,15 +104,7 @@ flowchart LR
 
 工作流标识 `Batch Float Normalize (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Float Normalize (mtb)"]
-    A["floats · FLOATS"] -->|必填| N
-    N -->|输出| Z["normalized_floats · FLOATS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Float Normalize (mtb) · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -167,17 +117,7 @@ flowchart LR
 
 工作流标识 `Batch From Folder (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch From Folder (mtb)"]
-    A["enable · BOOLEAN<br/>folder_path · STRING<br/>mode · COMBO<br/>count · INT<br/>另有 1 项"] -->|必填| N
-    B["passthrough_image · IMAGE"] -->|可选| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch From Folder (mtb) · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,17 +135,7 @@ flowchart LR
 
 工作流标识 `Batch Make (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Make (mtb)"]
-    A["image · IMAGE<br/>count · INT"] -->|必填| N
-    B["mask · MASK"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Make (mtb) · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -220,15 +150,7 @@ flowchart LR
 
 工作流标识 `Batch Merge (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Merge (mtb)"]
-    A["fusion_mode · COMBO<br/>fill · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Merge (mtb) · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -242,15 +164,7 @@ flowchart LR
 
 工作流标识 `Batch Sequence (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Sequence (mtb)"]
-    A["reverse · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Sequence (mtb) · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

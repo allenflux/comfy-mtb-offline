@@ -1,4 +1,4 @@
-# comfy\_mtb · 接线图册
+# Comfy MTB · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-07.md)　·　[下一页](ports-09.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Transform Image (mtb)`　·　菜单 `mtb/transform`
 
-```mermaid
-flowchart LR
-    N["Transform Image (mtb)"]
-    A["image · IMAGE<br/>x · FLOAT<br/>y · FLOAT<br/>zoom · FLOAT<br/>另有 4 项"] -->|必填| N
-    B["filter_type · COMBO<br/>stretch_x · FLOAT<br/>stretch_y · FLOAT<br/>use_normalized · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Transform Image (mtb) · 接线图](art/node-071.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -55,15 +45,7 @@ flowchart LR
 
 工作流标识 `Apply Text Template (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Apply Text Template (mtb)"]
-    A["template · STRING"] -->|必填| N
-    N -->|输出| Z["string · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply Text Template (mtb) · 接线图](art/node-072.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -76,15 +58,7 @@ flowchart LR
 
 工作流标识 `Apply Vit Matte (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Apply Vit Matte (mtb)"]
-    A["model · VITMATTE_MODEL<br/>image · IMAGE<br/>trimap · IMAGE<br/>returns · COMBO"] -->|必填| N
-    N -->|输出| Z["image (rgba) · IMAGE<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply Vit Matte (mtb) · 接线图](art/node-073.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -101,17 +75,7 @@ flowchart LR
 
 工作流标识 `Auto Pan Equilateral (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Auto Pan Equilateral (mtb)"]
-    A["equilateral_image · IMAGE<br/>fovX · FLOAT<br/>fovY · FLOAT<br/>elevation · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["floats_fovX · FLOATS<br/>floats_fovY · FLOATS<br/>floats_elevation · FLOATS"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Auto Pan Equilateral (mtb) · 接线图](art/node-074.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -133,15 +97,7 @@ flowchart LR
 
 工作流标识 `Batch Float Math (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Batch Float Math (mtb)"]
-    A["reverse · BOOLEAN<br/>operation · COMBO"] -->|必填| N
-    N -->|输出| Z["FLOATS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Float Math (mtb) · 接线图](art/node-075.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,15 +111,7 @@ flowchart LR
 
 工作流标识 `Boolean Not (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Boolean Not (mtb)"]
-    A["bool_in · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["inverted_bool · BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Boolean Not (mtb) · 接线图](art/node-076.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -176,17 +124,7 @@ flowchart LR
 
 工作流标识 `End Clock (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["End Clock (mtb)"]
-    A["clock_id · STRING"] -->|必填| N
-    B["passthrough · *"] -->|可选| N
-    N -->|输出| Z["passthrough · *<br/>name · STRING<br/>seconds · FLOAT<br/>milliseconds · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![End Clock (mtb) · 接线图](art/node-077.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -203,15 +141,7 @@ flowchart LR
 
 工作流标识 `Float To Floats (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Float To Floats (mtb)"]
-    A["float · FLOAT"] -->|必填| N
-    N -->|输出| Z["floats · FLOATS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Float To Floats (mtb) · 接线图](art/node-078.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -224,15 +154,7 @@ flowchart LR
 
 工作流标识 `Floats To Float (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Floats To Float (mtb)"]
-    A["floats · FLOATS"] -->|必填| N
-    N -->|输出| Z["float · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Floats To Float (mtb) · 接线图](art/node-079.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -245,15 +167,7 @@ flowchart LR
 
 工作流标识 `Floats To Ints (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Floats To Ints (mtb)"]
-    A["floats · FLOATS"] -->|必填| N
-    N -->|输出| Z["INTS<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Floats To Ints (mtb) · 接线图](art/node-080.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

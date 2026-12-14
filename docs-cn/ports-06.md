@@ -1,4 +1,4 @@
-# comfy\_mtb · 接线图册
+# Comfy MTB · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-05.md)　·　[下一页](ports-07.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Text To Image (mtb)`　·　菜单 `mtb/generate`
 
-```mermaid
-flowchart LR
-    N["Text To Image (mtb)"]
-    A["text · STRING<br/>font · COMBO<br/>wrap · BOOLEAN<br/>trim · BOOLEAN<br/>另有 11 项"] -->|必填| N
-    B["whisper_chunks · WHISPER_CHUNKS<br/>fps · INT<br/>fade_duration · FLOAT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text To Image (mtb) · 接线图](art/node-051.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -61,17 +51,7 @@ flowchart LR
 
 工作流标识 `Unsplash Image (mtb)`　·　菜单 `mtb/generate`
 
-```mermaid
-flowchart LR
-    N["Unsplash Image (mtb)"]
-    A["width · INT<br/>height · INT<br/>random_seed · INT"] -->|必填| N
-    B["keyword · STRING"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Unsplash Image (mtb) · 接线图](art/node-052.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -87,17 +67,7 @@ flowchart LR
 
 工作流标识 `Concat Images (mtb)`　·　菜单 `mtb/image`
 
-```mermaid
-flowchart LR
-    N["Concat Images (mtb)"]
-    A["reverse · BOOLEAN"] -->|必填| N
-    B["on_mismatch · COMBO"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Concat Images (mtb) · 接线图](art/node-053.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -111,15 +81,7 @@ flowchart LR
 
 工作流标识 `Image Remove Background Rembg (mtb)`　·　菜单 `mtb/image`
 
-```mermaid
-flowchart LR
-    N["Image Remove Background Rembg (mtb)"]
-    A["image · IMAGE<br/>alpha_matting · BOOLEAN<br/>alpha_matting_foreground_threshold · INT<br/>alpha_matting_background_threshold · INT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["Image (rgba) · IMAGE<br/>Mask · MASK<br/>Image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Remove Background Rembg (mtb) · 接线图](art/node-054.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -140,17 +102,7 @@ flowchart LR
 
 工作流标识 `Pick From Batch (mtb)`　·　菜单 `mtb/image utils`
 
-```mermaid
-flowchart LR
-    N["Pick From Batch (mtb)"]
-    A["image · IMAGE<br/>from_direction · COMBO<br/>count · INT"] -->|必填| N
-    B["mask · MASK"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pick From Batch (mtb) · 接线图](art/node-055.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -167,15 +119,7 @@ flowchart LR
 
 工作流标识 `Save Image (mtb)`　·　菜单 `mtb/image utils`
 
-```mermaid
-flowchart LR
-    N["Save Image (mtb)"]
-    A["images · IMAGE<br/>filename_prefix · STRING"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Image (mtb) · 接线图](art/node-056.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -189,17 +133,7 @@ flowchart LR
 
 工作流标识 `Stack Images (mtb)`　·　菜单 `mtb/image utils`
 
-```mermaid
-flowchart LR
-    N["Stack Images (mtb)"]
-    A["vertical · BOOLEAN"] -->|必填| N
-    B["match_method · COMBO<br/>output_rgb · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Stack Images (mtb) · 接线图](art/node-057.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -214,15 +148,7 @@ flowchart LR
 
 工作流标识 `Latent Lerp (mtb)`　·　菜单 `mtb/latent`
 
-```mermaid
-flowchart LR
-    N["Latent Lerp (mtb)"]
-    A["A · LATENT<br/>B · LATENT<br/>t · FLOAT"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Lerp (mtb) · 接线图](art/node-058.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -237,15 +163,7 @@ flowchart LR
 
 工作流标识 `Fit Number (mtb)`　·　菜单 `mtb/math`
 
-```mermaid
-flowchart LR
-    N["Fit Number (mtb)"]
-    A["value · FLOAT<br/>clamp · BOOLEAN<br/>source_min · FLOAT<br/>source_max · FLOAT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Fit Number (mtb) · 接线图](art/node-059.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -264,15 +182,7 @@ flowchart LR
 
 工作流标识 `Math Expression (mtb)`　·　菜单 `mtb/math`
 
-```mermaid
-flowchart LR
-    N["Math Expression (mtb)"]
-    A["expression · STRING"] -->|必填| N
-    N -->|输出| Z["result (float) · FLOAT<br/>result (int) · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Math Expression (mtb) · 接线图](art/node-060.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

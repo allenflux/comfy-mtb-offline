@@ -1,4 +1,4 @@
-# comfy\_mtb · 接线图册
+# Comfy MTB · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-08.md)
 
@@ -17,15 +17,7 @@
 
 工作流标识 `Get Item (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Get Item (mtb)"]
-    A["container · *<br/>index · INT"] -->|必填| N
-    N -->|输出| Z["item · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Get Item (mtb) · 接线图](art/node-081.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -39,15 +31,7 @@ flowchart LR
 
 工作流标识 `Match Dimensions (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Match Dimensions (mtb)"]
-    A["source · IMAGE<br/>reference · IMAGE<br/>match · COMBO"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>new_width · INT<br/>new_height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Match Dimensions (mtb) · 接线图](art/node-082.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -64,17 +48,7 @@ flowchart LR
 
 工作流标识 `Start Clock (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["Start Clock (mtb)"]
-    A["name · STRING<br/>cache · BOOLEAN"] -->|必填| N
-    B["passthrough · *"] -->|可选| N
-    N -->|输出| Z["passthrough · *<br/>clock_id · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Start Clock (mtb) · 接线图](art/node-083.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,17 +64,7 @@ flowchart LR
 
 工作流标识 `To Device (mtb)`　·　菜单 `mtb/utils`
 
-```mermaid
-flowchart LR
-    N["To Device (mtb)"]
-    A["ignore_errors · BOOLEAN<br/>device · COMBO"] -->|必填| N
-    B["image · IMAGE<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>masks · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![To Device (mtb) · 接线图](art/node-084.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -117,15 +81,7 @@ flowchart LR
 
 工作流标识 `Generate Trimap (mtb)`　·　菜单 `mtb/vitmatte`
 
-```mermaid
-flowchart LR
-    N["Generate Trimap (mtb)"]
-    A["mask · MASK<br/>erode · INT<br/>dilate · INT"] -->|必填| N
-    N -->|输出| Z["trimap · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Generate Trimap (mtb) · 接线图](art/node-085.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -140,15 +96,7 @@ flowchart LR
 
 工作流标识 `Load Vit Matte Model (mtb)`　·　菜单 `mtb/vitmatte`
 
-```mermaid
-flowchart LR
-    N["Load Vit Matte Model (mtb)"]
-    A["kind · COMBO<br/>autodownload · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["torch_script · VITMATTE_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Vit Matte Model (mtb) · 接线图](art/node-086.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

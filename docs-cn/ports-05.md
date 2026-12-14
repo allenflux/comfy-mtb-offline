@@ -1,4 +1,4 @@
-# comfy\_mtb · 接线图册
+# Comfy MTB · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-04.md)　·　[下一页](ports-06.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Curve To Float (mtb)`　·　菜单 `mtb/curve`
 
-```mermaid
-flowchart LR
-    N["Curve To Float (mtb)"]
-    A["curve · FLOAT_CURVE<br/>steps · INT"] -->|必填| N
-    N -->|输出| Z["FLOATS<br/>FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Curve To Float (mtb) · 接线图](art/node-041.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,17 +36,7 @@ flowchart LR
 
 工作流标识 `Debug (mtb)`　·　菜单 `mtb/debug`
 
-```mermaid
-flowchart LR
-    N["Debug (mtb)"]
-    A["output_to_console · BOOLEAN"] -->|必填| N
-    B["as_detailed_types · BOOLEAN"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Debug (mtb) · 接线图](art/node-042.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,17 +51,7 @@ flowchart LR
 
 工作流标识 `Save Tensors (mtb)`　·　菜单 `mtb/debug`
 
-```mermaid
-flowchart LR
-    N["Save Tensors (mtb)"]
-    A["filename_prefix · STRING"] -->|必填| N
-    B["image · IMAGE<br/>mask · MASK<br/>latent · LATENT"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Tensors (mtb) · 接线图](art/node-043.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -96,15 +68,7 @@ flowchart LR
 
 工作流标识 `Vae Decode (mtb)`　·　菜单 `mtb/decode`
 
-```mermaid
-flowchart LR
-    N["Vae Decode (mtb)"]
-    A["samples · LATENT<br/>vae · VAE<br/>seamless_model · BOOLEAN<br/>use_tiling_decoder · BOOLEAN<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Vae Decode (mtb) · 接线图](art/node-044.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -121,17 +85,7 @@ flowchart LR
 
 工作流标识 `Face Swap (mtb)`　·　菜单 `mtb/facetools`
 
-```mermaid
-flowchart LR
-    N["Face Swap (mtb)"]
-    A["image · IMAGE<br/>reference · IMAGE<br/>faces_index · STRING<br/>faceanalysis_model · FACE_ANALYSIS_MODEL<br/>另有 1 项"] -->|必填| N
-    B["preserve_alpha · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Face Swap (mtb) · 接线图](art/node-045.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -149,15 +103,7 @@ flowchart LR
 
 工作流标识 `Load Face Analysis Model (mtb)`　·　菜单 `mtb/facetools`
 
-```mermaid
-flowchart LR
-    N["Load Face Analysis Model (mtb)"]
-    A["faceswap_model · COMBO"] -->|必填| N
-    N -->|输出| Z["FACE_ANALYSIS_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Face Analysis Model (mtb) · 接线图](art/node-046.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -170,17 +116,7 @@ flowchart LR
 
 工作流标识 `Load Face Enhance Model (mtb)`　·　菜单 `mtb/facetools`
 
-```mermaid
-flowchart LR
-    N["Load Face Enhance Model (mtb)"]
-    A["model_name · COMBO<br/>upscale · INT"] -->|必填| N
-    B["bg_upsampler · UPSCALE_MODEL"] -->|可选| N
-    N -->|输出| Z["model · FACEENHANCE_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Face Enhance Model (mtb) · 接线图](art/node-047.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,15 +131,7 @@ flowchart LR
 
 工作流标识 `Load Face Swap Model (mtb)`　·　菜单 `mtb/facetools`
 
-```mermaid
-flowchart LR
-    N["Load Face Swap Model (mtb)"]
-    A["faceswap_model · COMBO"] -->|必填| N
-    N -->|输出| Z["FACESWAP_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Face Swap Model (mtb) · 接线图](art/node-048.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -216,17 +144,7 @@ flowchart LR
 
 工作流标识 `Restore Face (mtb)`　·　菜单 `mtb/facetools`
 
-```mermaid
-flowchart LR
-    N["Restore Face (mtb)"]
-    A["image · IMAGE<br/>model · FACEENHANCE_MODEL<br/>aligned · BOOLEAN<br/>only_center_face · BOOLEAN<br/>另有 2 项"] -->|必填| N
-    B["preserve_alpha · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Restore Face (mtb) · 接线图](art/node-049.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -245,15 +163,7 @@ flowchart LR
 
 工作流标识 `Filter Z (mtb)`　·　菜单 `mtb/filters`
 
-```mermaid
-flowchart LR
-    N["Filter Z (mtb)"]
-    A["image · IMAGE<br/>depth · IMAGE<br/>to_black · BOOLEAN<br/>threshold · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Filter Z (mtb) · 接线图](art/node-050.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

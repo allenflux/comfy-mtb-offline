@@ -1,4 +1,4 @@
-# comfy\_mtb · 接线图册
+# Comfy MTB · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Image Batch To Sublist (mtb)`　·　菜单 `batch_processing`
 
-```mermaid
-flowchart LR
-    N["Image Batch To Sublist (mtb)"]
-    A["sub_batch_size · INT"] -->|必填| N
-    B["image · IMAGE<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["image_list · IMAGE<br/>mask_list · MASK<br/>item_count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Batch To Sublist (mtb) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,15 +38,7 @@ flowchart LR
 
 工作流标识 `Sublist To Image Batch (mtb)`　·　菜单 `batch_processing`
 
-```mermaid
-flowchart LR
-    N["Sublist To Image Batch (mtb)"]
-    A["tensors · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sublist To Image Batch (mtb) · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,15 +51,7 @@ flowchart LR
 
 工作流标识 `Image H264 Compression (mtb)`　·　菜单 `image`
 
-```mermaid
-flowchart LR
-    N["Image H264 Compression (mtb)"]
-    A["image · IMAGE<br/>crf · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image H264 Compression (mtb) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -91,15 +65,7 @@ flowchart LR
 
 工作流标识 `Add To Playlist (mtb)`　·　菜单 `mtb/IO`
 
-```mermaid
-flowchart LR
-    N["Add To Playlist (mtb)"]
-    A["relative_paths · BOOLEAN<br/>persistant_playlist · BOOLEAN<br/>playlist_name · STRING<br/>index · INT"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Add To Playlist (mtb) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,17 +82,7 @@ flowchart LR
 
 工作流标识 `Export With Ffmpeg (mtb)`　·　菜单 `mtb/IO`
 
-```mermaid
-flowchart LR
-    N["Export With Ffmpeg (mtb)"]
-    A["fps · FLOAT<br/>prefix · STRING<br/>format · COMBO<br/>codec · COMBO"] -->|必填| N
-    B["images · IMAGE<br/>playlist · PLAYLIST"] -->|可选| N
-    N -->|输出| Z["VIDEO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Export With Ffmpeg (mtb) · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -146,17 +102,7 @@ flowchart LR
 
 工作流标识 `Load Image Sequence (mtb)`　·　菜单 `mtb/IO`
 
-```mermaid
-flowchart LR
-    N["Load Image Sequence (mtb)"]
-    A["path · STRING<br/>current_frame · INT"] -->|必填| N
-    B["range · STRING"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>current_frame · INT<br/>total_frames · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Image Sequence (mtb) · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -174,15 +120,7 @@ flowchart LR
 
 工作流标识 `Read Playlist (mtb)`　·　菜单 `mtb/IO`
 
-```mermaid
-flowchart LR
-    N["Read Playlist (mtb)"]
-    A["enable · BOOLEAN<br/>persistant_playlist · BOOLEAN<br/>playlist_name · STRING<br/>index · INT"] -->|必填| N
-    N -->|输出| Z["PLAYLIST"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Read Playlist (mtb) · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -198,15 +136,7 @@ flowchart LR
 
 工作流标识 `Save Gif (mtb)`　·　菜单 `mtb/IO`
 
-```mermaid
-flowchart LR
-    N["Save Gif (mtb)"]
-    A["image · IMAGE<br/>fps · INT<br/>resize_by · FLOAT<br/>optimize · BOOLEAN<br/>另有 3 项"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Gif (mtb) · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,15 +156,7 @@ flowchart LR
 
 工作流标识 `Save Image Sequence (mtb)`　·　菜单 `mtb/IO`
 
-```mermaid
-flowchart LR
-    N["Save Image Sequence (mtb)"]
-    A["images · IMAGE<br/>filename_prefix · STRING<br/>current_frame · INT"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Image Sequence (mtb) · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -250,15 +172,7 @@ flowchart LR
 
 工作流标识 `Animation Builder (mtb)`　·　菜单 `mtb/animation`
 
-```mermaid
-flowchart LR
-    N["Animation Builder (mtb)"]
-    A["total_frames · INT<br/>scale_float · FLOAT<br/>loop_count · INT<br/>raw_iteration · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["frame · INT<br/>0-1 (scaled) · FLOAT<br/>count · INT<br/>loop_ended · BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Animation Builder (mtb) · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

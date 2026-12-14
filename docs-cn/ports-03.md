@@ -1,4 +1,4 @@
-# comfy\_mtb · 接线图册
+# Comfy MTB · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Batch Sequence Plus (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Sequence Plus (mtb)"]
-    A["transition · COMBO<br/>overlap_frames · INT<br/>reverse · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Sequence Plus (mtb) · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `Batch Shake (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Shake (mtb)"]
-    A["images · IMAGE<br/>position_amount_x · FLOAT<br/>position_amount_y · FLOAT<br/>rotation_amount · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>pos_x · FLOATS<br/>pos_y · FLOATS<br/>rot · FLOATS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Shake (mtb) · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -75,15 +59,7 @@ flowchart LR
 
 工作流标识 `Batch Shape (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Shape (mtb)"]
-    A["count · INT<br/>shape · COMBO<br/>image_width · INT<br/>image_height · INT<br/>另有 7 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Shape (mtb) · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -106,15 +82,7 @@ flowchart LR
 
 工作流标识 `Batch Time Wrap (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch Time Wrap (mtb)"]
-    A["target_count · INT<br/>frames · IMAGE<br/>curve · FLOATS"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>interpolated_floats · FLOATS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch Time Wrap (mtb) · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -130,17 +98,7 @@ flowchart LR
 
 工作流标识 `Batch2d Transform (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Batch2d Transform (mtb)"]
-    A["image · IMAGE<br/>border_handling · COMBO<br/>constant_color · COLOR"] -->|必填| N
-    B["x · FLOATS<br/>y · FLOATS<br/>zoom · FLOATS<br/>angle · FLOATS<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Batch2d Transform (mtb) · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -161,15 +119,7 @@ flowchart LR
 
 工作流标识 `Plot Batch Float (mtb)`　·　菜单 `mtb/batch`
 
-```mermaid
-flowchart LR
-    N["Plot Batch Float (mtb)"]
-    A["width · INT<br/>height · INT<br/>point_size · INT<br/>seed · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["plot · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Plot Batch Float (mtb) · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -186,15 +136,7 @@ flowchart LR
 
 工作流标识 `Color Input (mtb)`　·　菜单 `mtb/color`
 
-```mermaid
-flowchart LR
-    N["Color Input (mtb)"]
-    A["color · MTB_COLOR"] -->|必填| N
-    N -->|输出| Z["COLOR"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Color Input (mtb) · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -207,15 +149,7 @@ flowchart LR
 
 工作流标识 `Interpolate Clip Sequential (mtb)`　·　菜单 `mtb/conditioning`
 
-```mermaid
-flowchart LR
-    N["Interpolate Clip Sequential (mtb)"]
-    A["base_text · STRING<br/>text_to_replace · STRING<br/>clip · CLIP<br/>interpolation_strength · FLOAT"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Interpolate Clip Sequential (mtb) · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -231,15 +165,7 @@ flowchart LR
 
 工作流标识 `Interpolate Condition (mtb)`　·　菜单 `mtb/conditioning`
 
-```mermaid
-flowchart LR
-    N["Interpolate Condition (mtb)"]
-    A["blend · FLOAT"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Interpolate Condition (mtb) · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -252,15 +178,7 @@ flowchart LR
 
 工作流标识 `Smart Step (mtb)`　·　菜单 `mtb/conditioning`
 
-```mermaid
-flowchart LR
-    N["Smart Step (mtb)"]
-    A["step · INT<br/>start_percent · INT<br/>end_percent · INT"] -->|必填| N
-    N -->|输出| Z["step · INT<br/>start · INT<br/>end · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Smart Step (mtb) · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

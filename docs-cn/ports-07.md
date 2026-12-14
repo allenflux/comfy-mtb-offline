@@ -1,4 +1,4 @@
-# comfy\_mtb · 接线图册
+# Comfy MTB · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-06.md)　·　[下一页](ports-08.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Float To Number (mtb)`　·　菜单 `mtb/number`
 
-```mermaid
-flowchart LR
-    N["Float To Number (mtb)"]
-    A["float · FLOAT"] -->|必填| N
-    N -->|输出| Z["NUMBER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Float To Number (mtb) · 接线图](art/node-061.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,15 +34,7 @@ flowchart LR
 
 工作流标识 `Int To Bool (mtb)`　·　菜单 `mtb/number`
 
-```mermaid
-flowchart LR
-    N["Int To Bool (mtb)"]
-    A["int · INT"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Int To Bool (mtb) · 接线图](art/node-062.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -63,15 +47,7 @@ flowchart LR
 
 工作流标识 `Int To Number (mtb)`　·　菜单 `mtb/number`
 
-```mermaid
-flowchart LR
-    N["Int To Number (mtb)"]
-    A["int · INT"] -->|必填| N
-    N -->|输出| Z["NUMBER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Int To Number (mtb) · 接线图](art/node-063.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -84,15 +60,7 @@ flowchart LR
 
 工作流标识 `Postshot Export (mtb)`　·　菜单 `mtb/postshot`
 
-```mermaid
-flowchart LR
-    N["Postshot Export (mtb)"]
-    A["project_file · STRING<br/>export_splat_ply · STRING<br/>postshot_cli · STRING"] -->|必填| N
-    N -->|输出| Z["exported_ply_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Postshot Export (mtb) · 接线图](art/node-064.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -109,17 +77,7 @@ flowchart LR
 
 工作流标识 `Postshot Train (mtb)`　·　菜单 `mtb/postshot`
 
-```mermaid
-flowchart LR
-    N["Postshot Train (mtb)"]
-    A["images · IMAGE<br/>profile · COMBO<br/>image_select · COMBO<br/>train_steps_limit · INT<br/>另有 2 项"] -->|必填| N
-    B["gpu · INT<br/>num_train_images · INT<br/>max_image_size · INT<br/>max_num_features · INT<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["project_file_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Postshot Train (mtb) · 接线图](art/node-065.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -146,17 +104,7 @@ flowchart LR
 
 工作流标识 `Model Pruner (mtb)`　·　菜单 `mtb/prune`
 
-```mermaid
-flowchart LR
-    N["Model Pruner (mtb)"]
-    A["save_separately · BOOLEAN<br/>save_folder · STRING<br/>fix_clip · BOOLEAN<br/>remove_junk · BOOLEAN<br/>另有 7 项"] -->|必填| N
-    B["unet · MODEL<br/>clip · CLIP<br/>vae · VAE"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Model Pruner (mtb) · 接线图](art/node-066.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -183,15 +131,7 @@ flowchart LR
 
 工作流标识 `String Replace (mtb)`　·　菜单 `mtb/string`
 
-```mermaid
-flowchart LR
-    N["String Replace (mtb)"]
-    A["string · STRING<br/>old · STRING<br/>new · STRING<br/>use_regex · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![String Replace (mtb) · 接线图](art/node-067.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -207,17 +147,7 @@ flowchart LR
 
 工作流标识 `Tensor Ops (mtb)`　·　菜单 `mtb/tensor_ops`
 
-```mermaid
-flowchart LR
-    N["Tensor Ops (mtb)"]
-    A["tensor · IMAGE<br/>operation · COMBO<br/>value · FLOAT<br/>source_min · FLOAT<br/>另有 5 项"] -->|必填| N
-    B["target_tensor · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Tensor Ops (mtb) · 接线图](art/node-068.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -239,17 +169,7 @@ flowchart LR
 
 工作流标识 `Deep Bump (mtb)`　·　菜单 `mtb/textures`
 
-```mermaid
-flowchart LR
-    N["Deep Bump (mtb)"]
-    A["image · IMAGE<br/>mode · COMBO<br/>color_to_normals_overlap · COMBO<br/>normals_to_curvature_blur_radius · COMBO<br/>另有 1 项"] -->|必填| N
-    B["auto_download · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Deep Bump (mtb) · 接线图](art/node-069.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -267,15 +187,7 @@ flowchart LR
 
 工作流标识 `Model Patch Seamless (mtb)`　·　菜单 `mtb/textures`
 
-```mermaid
-flowchart LR
-    N["Model Patch Seamless (mtb)"]
-    A["model · MODEL<br/>startStep · INT<br/>stopStep · INT<br/>tilingX · BOOLEAN<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["Original Model (passthrough) · MODEL<br/>Patched Model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Model Patch Seamless (mtb) · 接线图](art/node-070.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
