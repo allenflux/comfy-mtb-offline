@@ -14,7 +14,7 @@ Animate image batches with camera shake, drive parameters from number sequences 
 
 <a name="catalog"></a>
 
-**Registry offline ZIP · 0.5.15 · 111 nodes**
+**Registry offline ZIP · 0.5.16 · 111 nodes**
 
 [Wiring guide for the original 86 nodes](docs-en/nodes.md) · [25 new nodes](#registry-nodes)
 
@@ -114,6 +114,14 @@ The preview should contain `True`.
 
 [Generate seamless textures · JSON](examples/05-seamless_texture.json) · [Animate a transition between prompts · JSON](examples/03-animation_builder-condition-lerp.json)
 
+## Model management in the offline package · 0.5.16
+
+Whisper stays on the CPU between requests. Chunks and language detection share one managed session. Only that model is offloaded after completion or interruption. Generation settings and the decoder position limit determine the token budget independently of the audio mask.
+
+Keep the complete local checkpoint in `models/whisper/whisper-large-v3-turbo/` when selecting `large-v3-turbo`. The package retains all 111 node IDs.
+
+[PR #1](https://github.com/allenflux/comfy-mtb-offline/pull/1)
+
 <a name="install"></a>
 
 ## Installation
@@ -121,7 +129,7 @@ The preview should contain `True`.
 This guide covers the Registry offline ZIP. Install [ComfyUI](https://github.com/Comfy-Org/ComfyUI) and `comfy-cli`. If your registry lists this version, point the CLI to it and run the following command.
 
 ```bash
-comfy node install comfy-mtb-offline@0.5.15 --mode local --no-deps --exit-on-fail
+comfy node install comfy-mtb-offline@0.5.16 --mode local --no-deps --exit-on-fail
 ```
 
 `--no-deps` skips dependency installation. The package uses the libraries in the image and the bundle. Restart ComfyUI, double-click the canvas and search for `Batch Shake (mtb)`.

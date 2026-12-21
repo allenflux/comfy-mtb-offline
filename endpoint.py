@@ -8,7 +8,7 @@ from typing import Any, Literal
 import folder_paths
 from aiohttp import web
 
-from .install import get_node_dependencies
+from ._dependency_info import get_node_dependencies
 from .log import mklog
 from .utils import (
     SortMode,

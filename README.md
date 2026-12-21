@@ -14,7 +14,7 @@
 
 <a name="catalog"></a>
 
-**Registry 离线 ZIP · 0.5.15 · 共 111 个节点**
+**Registry 离线 ZIP · 0.5.16 · 共 111 个节点**
 
 [原有 86 个节点及接线图](docs-cn/nodes.md) · [本版新增 25 个节点](#registry-nodes)
 
@@ -111,6 +111,14 @@
 
 [制作可平铺纹理 · JSON](examples/05-seamless_texture.json) · [用条件插值生成动画 · JSON](examples/03-animation_builder-condition-lerp.json)
 
+## 离线包的模型管理 · 0.5.16
+
+Whisper 在 CPU 缓存，各音频片段与语言检测共用一次模型装载。转录完成或中断后仅卸载该模型。解码长度由生成配置和目标位置上限决定，音频掩码单独计算。
+
+请将 `large-v3-turbo` 的完整本地模型目录放在 `models/whisper/whisper-large-v3-turbo/`。清单保留 111 个节点。
+
+[PR #1](https://github.com/allenflux/comfy-mtb-offline/pull/1)
+
 <a name="install"></a>
 
 ## 安装
@@ -118,7 +126,7 @@
 本页适用于 Registry 离线 ZIP。先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`。如果所用 Registry 可提供此版本，将 CLI 指向该 Registry 后执行以下命令。
 
 ```bash
-comfy node install comfy-mtb-offline@0.5.15 --mode local --no-deps --exit-on-fail
+comfy node install comfy-mtb-offline@0.5.16 --mode local --no-deps --exit-on-fail
 ```
 
 `--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Batch Shake (mtb)`。

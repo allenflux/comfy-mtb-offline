@@ -38,7 +38,7 @@ import requests
 import torch
 from PIL import Image
 
-from .install import pip_map
+from ._dependency_info import pip_map
 
 try:
     from .log import log

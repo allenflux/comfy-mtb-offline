@@ -16,7 +16,6 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, TypedDict
 
 import torch
-import torchaudio
 from comfy.model_management import get_torch_device
 from huggingface_hub import snapshot_download
 
@@ -70,6 +69,7 @@ class MtbAudio:
             log.debug(
                 f"Resampling audio from {current_rate} to {common_sample_rate}"
             )
+            import torchaudio
             resampler = torchaudio.transforms.Resample(
                 orig_freq=current_rate, new_freq=common_sample_rate
             )
