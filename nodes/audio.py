@@ -12,6 +12,7 @@ def _load_offline_mem_helper():
         _sp.loader.exec_module(_m)
     return _m
 _om = _load_offline_mem_helper()
+from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, TypedDict
 
 import torch
@@ -115,6 +116,40 @@ class WhisperPipeline(TypedDict):
     model: "WhisperForConditionalGeneration"
 
 
+def _whisper_max_length(model):
+    """Keep the decoder budget independent of the encoder frame mask."""
+    generation = getattr(model, "generation_config", None)
+    limit = getattr(model.config, "max_target_positions", None) or 448
+    return min(getattr(generation, "max_length", None) or limit, limit)
+
+
+@contextmanager
+def _whisper_inference(model):
+    """Only occupy the accelerator while consuming the cached pipeline."""
+    from comfy import model_management as mm
+    from comfy.model_patcher import ModelPatcher
+
+    device = get_torch_device()
+    if device.type == "cpu":
+        yield model.to(device)
+        return
+
+    # Transformers exposes a read-only device property. Let the container
+    # carry ComfyUI's bookkeeping and keep the pipeline's model identity.
+    group = torch.nn.Module()
+    group.add_module("whisper", model)
+    patcher = ModelPatcher(group, device, torch.device("cpu"))
+    try:
+        mm.load_models_gpu([patcher], force_full_load=True)
+        yield model
+    finally:
+        # A failed transfer can occur before ComfyUI registers the patcher.
+        if patcher in mm.loaded_models():
+            mm.unload_model_and_clones(patcher)
+        else:
+            group.cpu()
+
+
 class MTB_LoadWhisper:
     """Load Whisper model and processor."""
 
@@ -184,15 +219,12 @@ class MTB_LoadWhisper:
                     local_dir_use_symlinks=False,
                 )
 
-        device = get_torch_device()
-        log.debug(
-            f"Loading Whisper model {model_size} on {device} from {model_dir}"
-        )
+        log.debug(f"Loading Whisper model {model_size} on CPU from {model_dir}")
 
         processor = _om.guarded_hf_call(WhisperProcessor.from_pretrained, model_dir.as_posix())
-        model = _om.guarded_hf_call(WhisperForConditionalGeneration.from_pretrained, 
-            model_dir.as_posix()
-        ).to(device)
+        model = _om.guarded_hf_call(
+            WhisperForConditionalGeneration.from_pretrained, model_dir.as_posix()
+        ).cpu()
 
         model.eval()
         model.requires_grad_(False)
@@ -244,9 +276,14 @@ class MTB_AudioToText(MtbAudio):
         return_timestamps=True,
     ):
         """Transcribe audio to text using Whisper."""
-        processor = pipeline["processor"]
-        model = pipeline["model"]
+        with _whisper_inference(pipeline["model"]) as model:
+            return self._transcribe(
+                pipeline["processor"], model, audio, language, return_timestamps
+            )
+
+    def _transcribe(self, processor, model, audio, language, return_timestamps):
         device = model.device
+        max_length = _whisper_max_length(model)
 
         audio = self.resample(audio, WHISPER_SAMPLE_RATE)
 
@@ -291,19 +328,18 @@ class MTB_AudioToText(MtbAudio):
                 f"Processing chunk {chunk_offset:.1f}s - {chunk_end / sample_rate:.1f}s"
             )
 
-            max_length = getattr(model.config, "max_length", None) or 448
-            attention_mask = _om.guarded_ones((1, max_length))
-
-            input_features = processor(
+            features = processor(
                 chunk_waveform,
                 sampling_rate=sample_rate,
                 return_tensors="pt",
-            ).input_features.to(device=device, dtype=model.dtype)
+                return_attention_mask=True,
+            )
+            input_features = features.input_features.to(device=device, dtype=model.dtype)
 
             with torch.no_grad():
                 predicted_ids = model.generate(
                     input_features,
-                    attention_mask=attention_mask.to(device),
+                    attention_mask=features.attention_mask.to(device),
                     task="transcribe",
                     language=None if language == "auto" else language,
                     return_timestamps=return_timestamps,
